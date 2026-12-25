@@ -206,6 +206,11 @@ footer .fnote strong{color:var(--cream)}
 .thanks-sub{font-size:13.5px;color:var(--muted);margin-top:4px}
 .share-wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;background:var(--green-800);color:var(--cream);text-decoration:none;border-radius:10px;padding:11px 18px;font-weight:700;font-size:14.5px}
 .share-wa:hover{background:var(--green-700)}
+.footer-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.share-main{background:var(--gold);color:var(--green-900);border-color:var(--gold);font-weight:800}
+.share-main:hover{background:var(--gold-soft);color:var(--green-900);border-color:var(--gold-soft)}
+button.share-wa{border:0;font-family:inherit;cursor:pointer}
+.share[disabled]{opacity:.65;cursor:default}
 
 /* فورم رفع الصورة */
 .upload-form{margin-top:14px}
@@ -453,7 +458,7 @@ footer .fnote strong{color:var(--cream)}
         <div class="thanks" id="thanksBlock" hidden>
           <p class="thanks-title" id="thanksTitle">وصلتنا صورتك، هنأكد التحويل ونبعتلك رقم كرتونتك</p>
           <p class="thanks-sub" id="thanksSub" hidden></p>
-          <a class="share-wa" id="inviteBtn" href="https://wa.me/" target="_blank" rel="noopener">ادعي أصحابك</a>
+          <button class="share-wa" id="inviteBtn" type="button">ادعي أصحابك</button>
         </div>
       </div>
     </div>
@@ -513,7 +518,10 @@ footer .fnote strong{color:var(--cream)}
     <p class="fnote">
       <strong>مبادرة فردية</strong> من يوسف محمد ويوسف عيد، باسم جروب Fantasy Bombers. مش جمعية خيرية مسجّلة. كل تحويل بيتسجل في الدفتر، وكل جنيه بيطلع كرتونة.
     </p>
-    <button class="share" type="button" id="shareBtn">شارك الصفحة</button>
+    <div class="footer-actions">
+      <button class="share share-main" type="button" id="cardBtn">ادعي أصحابك بصورة</button>
+      <button class="share" type="button" id="shareBtn">شارك الصفحة</button>
+    </div>
   </div>
 </footer>
 
@@ -676,8 +684,6 @@ footer .fnote strong{color:var(--cream)}
       sub.textContent = name ? 'شكرًا يا ' + name + '، ربنا يكتبها في ميزانك.' : 'شكرًا، ربنا يكتبها في ميزانك.';
       sub.hidden = false;
     }
-    var invite = $('inviteBtn');
-    if(invite) invite.href = inviteHref(name);
     box.hidden = false;
     box.classList.add('on');
   }
@@ -863,6 +869,207 @@ footer .fnote strong{color:var(--cream)}
     }
   });
 
+  /* ---------- صورة الدعوة ---------- */
+  var CARD_URL = 'https://yousefeid1.github.io/kartona/';
+
+  function cardRound(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function cardFonts(){
+    if(!document.fonts || !document.fonts.load) return Promise.resolve();
+    var sample = 'ساهم في كرتونة رمضان ٢٠٢٧';
+    var list = ['400 23px Tajawal','500 28px Tajawal','500 30px Tajawal','500 38px Tajawal',
+                '700 30px Tajawal','700 40px Tajawal','800 42px Tajawal','800 64px Tajawal',
+                '800 98px Tajawal','800 120px Tajawal'];
+    var jobs = list.map(function(f){ return document.fonts.load(f, sample).catch(function(){}); });
+    return Promise.all(jobs).then(function(){ return document.fonts.ready; });
+  }
+
+  function drawCard(canvas, name){
+    var W = 1080, H = 1350, mid = W / 2;
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext('2d');
+    ctx.direction = 'rtl';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
+
+    ctx.fillStyle = '#F6EFDF';
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = '#C9A44C';
+    ctx.lineWidth = 2;
+    cardRound(ctx, 34, 34, W - 68, H - 68, 28);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(15,61,46,.25)';
+    ctx.lineWidth = 1;
+    cardRound(ctx, 48, 48, W - 96, H - 96, 18);
+    ctx.stroke();
+
+    ctx.save();
+    ctx.translate(503, 110);
+    ctx.scale(74 / 48, 74 / 48);
+    ctx.strokeStyle = '#C9A44C';
+    ctx.lineWidth = 1.8;
+    ctx.stroke(new Path2D('M30.5 5.2a19 19 0 1 0 0 37.6A15.2 15.2 0 0 1 30.5 5.2Z'));
+    ctx.restore();
+
+    ctx.fillStyle = '#8A6D2B';
+    ctx.font = '700 30px Tajawal, sans-serif';
+    try { ctx.letterSpacing = '3px'; } catch(e){}
+    ctx.fillText('رمضان ٢٠٢٧', mid, 220);
+    try { ctx.letterSpacing = '0px'; } catch(e){}
+
+    var full = 'ساهم في كرتونة', gold = 'كرتونة';
+    ctx.font = '800 98px Tajawal, sans-serif';
+    var wFull = ctx.measureText(full).width;
+    var left = mid - wFull / 2;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#0F3D2E';
+    ctx.fillText(full, left, 316);
+    ctx.fillStyle = '#B8912F';
+    ctx.fillText(gold, left, 316);
+
+    ctx.fillStyle = '#C9A44C';
+    cardRound(ctx, mid - 60, 413, 120, 3, 2);
+    ctx.fill();
+
+    var subY;
+    if(name){
+      var size = 64;
+      ctx.font = '800 ' + size + 'px Tajawal, sans-serif';
+      while(ctx.measureText(name).width > 620 && size > 28){
+        size -= 2;
+        ctx.font = '800 ' + size + 'px Tajawal, sans-serif';
+      }
+      var tw = ctx.measureText(name).width;
+      var cardW = Math.max(331, Math.min(760, tw + 140));
+      var leadH = 34, nameLine = Math.round(size * 1.3), padY = 34;
+      var cardH = padY + leadH + 2 + nameLine + padY;
+      var cardY = 454;
+      ctx.save();
+      ctx.shadowColor = 'rgba(15,61,46,.22)';
+      ctx.shadowBlur = 40;
+      ctx.shadowOffsetY = 18;
+      ctx.fillStyle = '#0F3D2E';
+      cardRound(ctx, mid - cardW / 2, cardY, cardW, cardH, 24);
+      ctx.fill();
+      ctx.restore();
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#C9A44C';
+      ctx.font = '500 28px Tajawal, sans-serif';
+      ctx.fillText('أنا', mid, cardY + padY + leadH / 2);
+      ctx.fillStyle = '#FBF6EA';
+      ctx.font = '800 ' + size + 'px Tajawal, sans-serif';
+      ctx.fillText(name, mid, cardY + padY + leadH + 2 + nameLine / 2);
+      subY = cardY + cardH + 34;
+    } else {
+      subY = 454;
+    }
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#3C5A4C';
+    ctx.font = '500 38px Tajawal, sans-serif';
+    ctx.fillText('ساهمت في كرتونة رمضان،', mid, subY + 31);
+    ctx.fillText('ساهم معايا', mid, subY + 94);
+
+    ctx.fillStyle = '#0F3D2E';
+    ctx.font = '800 120px Tajawal, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('450', 721, 942);
+    ctx.fillStyle = '#B8912F';
+    ctx.font = '700 40px Tajawal, sans-serif';
+    ctx.fillText('جنيه', 496, 915);
+    ctx.fillText('للكرتونة', 496, 969);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#5A6F65';
+    ctx.font = '500 30px Tajawal, sans-serif';
+    ctx.fillText('بتغطي أسرة من ٤ لـ ٥ أفراد معظم الشهر', mid, 1039);
+
+    ctx.fillStyle = 'rgba(15,61,46,.18)';
+    ctx.fillRect(96, 1107, W - 192, 1);
+
+    ctx.fillStyle = 'rgba(255,255,255,.55)';
+    cardRound(ctx, 231, 1134, 618, 82, 16);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(15,61,46,.22)';
+    ctx.lineWidth = 2;
+    cardRound(ctx, 231, 1134, 618, 82, 16);
+    ctx.stroke();
+    ctx.fillStyle = '#0F3D2E';
+    ctx.font = '800 42px Tajawal, sans-serif';
+    try { ctx.letterSpacing = '0.3px'; } catch(e){}
+    ctx.fillText('yousefeid1.github.io/kartona', mid, 1175);
+    try { ctx.letterSpacing = '0px'; } catch(e){}
+
+    ctx.fillStyle = '#7B8C84';
+    ctx.font = '400 23px Tajawal, sans-serif';
+    ctx.fillText('مبادرة فردية من يوسف محمد ويوسف عيد · Fantasy Bombers', mid, 1240);
+    return canvas;
+  }
+
+  function cardBlob(name){
+    return cardFonts().then(function(){
+      var canvas = document.createElement('canvas');
+      drawCard(canvas, name);
+      return new Promise(function(resolve, reject){
+        canvas.toBlob(function(b){ if(b) resolve(b); else reject(new Error('toBlob')); }, 'image/png');
+      });
+    });
+  }
+
+  function inviteName(){
+    var v = '';
+    try { v = donorName(); } catch(e){}
+    if(!v){
+      try { v = String(localStorage.getItem('kartona.name') || '').trim(); } catch(e){}
+    }
+    return v.replace(/\s+/g, ' ').slice(0, 40);
+  }
+
+  function cardCaption(name){
+    return (name ? 'أنا ' + name + '، ' : '') + 'ساهمت في كرتونة رمضان. ساهم معايا\n' + CARD_URL;
+  }
+
+  function inviteCard(){
+    var name = inviteName();
+    toast('بنجهز الصورة…');
+    cardBlob(name).then(function(blob){
+      var text = cardCaption(name);
+      var file = null;
+      try { file = new File([blob], 'kartona-invite.png', {type: 'image/png'}); } catch(e){}
+      if(file && navigator.canShare && navigator.canShare({files: [file]})){
+        navigator.share({files: [file], text: text}).catch(function(){});
+        return;
+      }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'kartona-invite.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 8000);
+      var wa = 'https://wa.me/?text=' + encodeURIComponent(text);
+      var win = window.open(wa, '_blank');
+      if(!win) location.href = wa;
+      toast('الصورة اتنزلت، ابعت اللينك معاها');
+    }).catch(function(){
+      toast('مقدرناش نجهز الصورة، جرب تاني');
+    });
+  }
+
   // مشاركة
   var shareBtn = $('shareBtn');
   if(shareBtn){
@@ -877,6 +1084,38 @@ footer .fnote strong{color:var(--cream)}
       } else if(navigator.clipboard){
         navigator.clipboard.writeText(location.href).then(function(){ toast('اللينك اتنسخ'); }, function(){ toast(location.href); });
       }
+    });
+  }
+
+  var cardBtn = $('cardBtn');
+  if(cardBtn) cardBtn.addEventListener('click', inviteCard);
+  var inviteBtn = $('inviteBtn');
+  if(inviteBtn) inviteBtn.addEventListener('click', function(ev){ ev.preventDefault(); inviteCard(); });
+
+  if(location.hash.indexOf('#cardshare') === 0){
+    var shareName = decodeURIComponent(location.hash.replace('#cardshare', '').replace(/^:/, ''));
+    cardBlob(shareName).then(function(b){
+      var f = null;
+      try { f = new File([b], 'kartona-invite.png', {type: 'image/png'}); } catch(e){}
+      var cap = cardCaption(shareName);
+      var can = !!(f && navigator.canShare && navigator.canShare({files: [f]}));
+      document.title = 'SHARE|bytes=' + b.size + '|file=' + (f ? f.size : 0) + '|canShare=' + can + '|caption=' + encodeURIComponent(cap);
+    }).catch(function(e){ document.title = 'SHAREERR|' + e; });
+  }
+
+  if(location.hash.indexOf('#cardtest') === 0){
+    var testName = decodeURIComponent(location.hash.replace('#cardtest', '').replace(/^:/, ''));
+    cardBlob(testName).then(function(b){
+      var img = new Image();
+      img.onload = function(){
+        document.body.innerHTML = '';
+        document.body.style.margin = '0';
+        img.style.display = 'block';
+        img.style.width = '1080px';
+        document.body.appendChild(img);
+        document.title = 'CARDOK';
+      };
+      img.src = URL.createObjectURL(b);
     });
   }
 
