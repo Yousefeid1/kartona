@@ -663,7 +663,8 @@ footer .fnote strong{color:var(--cream)}
   }
 
   function inviteHref(name){
-    var msg = (name ? 'أنا ' + name + '، ' : 'أنا ') + 'ساهمت في كرتونة رمضان، ساهم معايا\n' + location.href;
+    var pageUrl = location.origin + location.pathname;
+    var msg = (name ? 'أنا ' + name + '، ' : 'أنا ') + 'ساهمت في كرتونة رمضان، ساهم معايا\n' + pageUrl;
     return 'https://wa.me/?text=' + encodeURIComponent(msg);
   }
 
@@ -701,6 +702,7 @@ footer .fnote strong{color:var(--cream)}
     if(location.search.indexOf('sent=1') > -1){
       var nm = '';
       try { nm = localStorage.getItem('kartona.name') || ''; } catch(e){}
+      try { if(history.replaceState) history.replaceState(null, '', location.pathname); } catch(e){}
       showThanks(nm);
       var box = $('thanksBlock');
       if(box) setTimeout(function(){
