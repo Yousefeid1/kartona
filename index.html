@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ساهم في كرتونة | كرتونة رمضان</title>
-<meta name="description" content="كرتونة رمضان بتغطي أسرة من 4 لـ 5 أفراد معظم الشهر. عداد مفتوح ودفتر مفتوح، وكل جنيه مكتوب.">
+<meta name="description" content="كرتونة رمضان بتغطي أسرة من 4 لـ 5 أفراد معظم الشهر: 12 صنف بسعر 450 جنيه. مبادرة فردية من يوسف محمد ويوسف عيد باسم جروب Fantasy Bombers. عداد ودفتر مفتوحين.">
 <meta name="theme-color" content="#0B2E22">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2E22'/%3E%3Cg fill='none' stroke='%23C9A44C' stroke-width='3'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ساهم في كرتونة">
 <meta property="og:title" content="ساهم في كرتونة">
-<meta property="og:description" content="كرتونة رمضان بتغطي أسرة من 4 لـ 5 أفراد معظم الشهر. عداد مفتوح ودفتر مفتوح.">
+<meta property="og:description" content="كرتونة رمضان بـ 450 جنيه بتغطي أسرة من 4 لـ 5 أفراد معظم الشهر. مبادرة فردية من يوسف محمد ويوسف عيد، باسم جروب Fantasy Bombers. تابع العداد وساهم.">
 <meta property="og:image" content="https://yousefeid1.github.io/kartona/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ساهم في كرتونة، كرتونة رمضان">
 <meta property="og:url" content="https://yousefeid1.github.io/kartona/">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image">
@@ -170,6 +171,60 @@ footer .fnote strong{color:var(--cream)}
 .toast.on{opacity:1;transform:translateY(0)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* زخرفة رمضان */
+.hero-sky{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hero .wrap{position:relative;z-index:2}
+.crescent{position:absolute;top:30px;inset-inline-end:30px;width:44px;height:44px;opacity:.6}
+@media(max-width:640px){.crescent{width:32px;height:32px;top:16px;inset-inline-end:16px;opacity:.5}}
+.star{position:absolute;width:7px;height:7px;animation:twinkle 7s ease-in-out infinite}
+.star::before,.star::after{content:"";position:absolute;background:var(--gold-soft);border-radius:1px;inset:0;margin:auto}
+.star::before{width:7px;height:1.4px}
+.star::after{width:1.4px;height:7px}
+@keyframes twinkle{0%,100%{opacity:.12;transform:scale(.75)}50%{opacity:.7;transform:scale(1)}}
+.newbox{display:flex;align-items:center;gap:9px;margin-top:12px;background:rgba(15,61,46,.07);border:1px solid rgba(15,61,46,.18);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;color:var(--green-800);opacity:0;transform:translateY(4px);transition:opacity .35s ease,transform .35s ease}
+.newbox.on{opacity:1;transform:none}
+.newbox .dotp{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:pulse 2.2s ease-in-out infinite;flex:none}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+
+/* الآيات */
+.ayah{background:var(--green-900);color:var(--cream);text-align:center;padding:46px 0 42px}
+.ayah .wrap{max-width:840px}
+.ayah-orn{width:54px;height:2px;background:var(--gold);margin:0 auto 24px;opacity:.65}
+.ayah-text{font-size:clamp(17px,3vw,23px);line-height:2.1;color:#fff;transition:opacity .5s ease;min-height:4.2em;display:flex;align-items:center;justify-content:center}
+.ayah-ref{font-size:13.5px;color:var(--gold-soft);margin-top:14px;transition:opacity .5s ease;font-weight:500}
+
+/* الاسم والدعوة */
+.name-field{margin-top:16px}
+.name-field label{display:block;font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.name-field input[type=text]{width:100%;font-family:inherit;font-size:16px;padding:11px 14px;border:1px solid rgba(15,61,46,.25);border-radius:10px;background:#FCFAF3;color:var(--ink)}
+.name-field input[type=text]:disabled{opacity:.5}
+.anon{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--muted);font-weight:700;cursor:pointer}
+.anon input{width:17px;height:17px;accent-color:#0F3D2E}
+.thanks{margin-top:16px;border:1px solid rgba(201,164,76,.55);background:rgba(201,164,76,.12);border-radius:12px;padding:16px 18px}
+.thanks-title{font-weight:800;color:var(--green-800);font-size:16px}
+.thanks-sub{font-size:13.5px;color:var(--muted);margin-top:4px}
+.share-wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;background:var(--green-800);color:var(--cream);text-decoration:none;border-radius:10px;padding:11px 18px;font-weight:700;font-size:14.5px}
+.share-wa:hover{background:var(--green-700)}
+
+/* فورم رفع الصورة */
+.upload-form{margin-top:14px}
+.hp{display:none!important}
+.file-label{display:block;font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.file-input{width:100%;font-family:inherit;font-size:14px;padding:10px 12px;border:1px dashed rgba(15,61,46,.35);border-radius:10px;background:#FCFAF3;color:var(--ink)}
+.file-input::file-selector-button{font-family:inherit;font-weight:700;font-size:13.5px;border:1px solid var(--green-800);background:#fff;color:var(--green-800);border-radius:8px;padding:7px 12px;margin-inline-end:10px;cursor:pointer}
+.submit-btn{width:100%;margin-top:16px;background:#128C4A;color:#fff;border:0;border-radius:12px;padding:14px 20px;font-family:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.submit-btn:hover{background:#0F7A40}
+.privacy{font-size:12.5px;color:var(--muted);margin-top:10px}
+.wa-secondary{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--green-800);text-decoration:underline;text-underline-offset:3px}
+/* عن المبادرة */
+.about{background:var(--cream);padding:40px 0 44px;border-top:1px solid var(--line)}
+.about p{color:var(--muted);font-size:16px;max-width:62ch}
+.about strong{color:var(--green-800)}
+
+.file-drop{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:2px;border:1px dashed rgba(15,61,46,.35);border-radius:10px;background:#FCFAF3;padding:14px 12px;font-size:14.5px;font-weight:700;color:var(--green-800);cursor:pointer;text-align:center}
+.file-drop:hover{background:#F6F0DF}
+.file-drop svg{width:18px;height:18px;flex:none}
 </style>
 </head>
 <body>
@@ -193,6 +248,15 @@ footer .fnote strong{color:var(--cream)}
 <main id="top">
 
 <section class="hero">
+  <div class="hero-sky" aria-hidden="true">
+    <svg class="crescent" viewBox="0 0 48 48" aria-hidden="true"><path d="M30.5 5.2a19 19 0 1 0 0 37.6A15.2 15.2 0 0 1 30.5 5.2Z" fill="none" stroke="#C9A44C" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <span class="star" style="top:14%;inset-inline-start:12%;animation-delay:0s"></span>
+    <span class="star" style="top:26%;inset-inline-start:38%;animation-delay:1.4s"></span>
+    <span class="star" style="top:12%;inset-inline-start:62%;animation-delay:2.6s"></span>
+    <span class="star" style="top:38%;inset-inline-start:82%;animation-delay:.7s"></span>
+    <span class="star" style="top:62%;inset-inline-start:22%;animation-delay:3.4s"></span>
+    <span class="star" style="top:70%;inset-inline-start:70%;animation-delay:4.1s"></span>
+  </div>
   <div class="wrap">
     <div class="hero-grid">
       <div>
@@ -223,6 +287,7 @@ footer .fnote strong{color:var(--cream)}
           <span id="remainText">45,000 جنيه فاضلين للهدف</span>
           <span id="pctText">0%</span>
         </div>
+        <div class="newbox" id="newBoxBar" hidden><span class="dotp"></span><span id="newBoxText">كرتونة جديدة اتغطت</span></div>
         <p class="hint">العداد بيتحدّث من الدفتر تحت. مفيش رقم بيتكتب مرتين.</p>
       </div>
     </div>
@@ -303,13 +368,21 @@ footer .fnote strong{color:var(--cream)}
   </div>
 </section>
 
+<section class="ayah" id="ayah">
+  <div class="wrap">
+    <div class="ayah-orn" aria-hidden="true"></div>
+    <p class="ayah-text" id="ayahText">ٱلَّذِينَ يُنفِقُونَ أَمْوَٰلَهُم بِٱلَّيْلِ وَٱلنَّهَارِ سِرًّۭا وَعَلَانِيَةًۭ فَلَهُمْ أَجْرُهُمْ عِندَ رَبِّهِمْ وَلَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ</p>
+    <p class="ayah-ref" id="ayahRef">سورة البقرة، الآية 274</p>
+  </div>
+</section>
+
 <section id="ledger">
   <div class="wrap">
     <div class="ledger-head">
       <div class="sec-head">
         <span class="eyebrow">الدفتر</span>
         <h2>كل جنيه داخل، مكتوب</h2>
-        <p>رقم الكرتونة، الاسم، المبلغ، والتاريخ. اللي مش عايز اسمه بيتكتب «فاعل خير».</p>
+        <p>رقم تسلسلي، الاسم، والتاريخ. مفيش مبالغ ولا عدد كراتين لكل سطر، الإجمالي كله في العداد فوق. اللي مش عايز اسمه بيتكتب «فاعل خير».</p>
       </div>
       <span class="pill"><span class="dot"></span><span id="ledgerCount">0</span> تحويل مسجّل</span>
     </div>
@@ -318,14 +391,13 @@ footer .fnote strong{color:var(--cream)}
       <table>
         <thead>
           <tr>
-            <th scope="col">كرتونة</th>
+            <th scope="col">#</th>
             <th scope="col">الاسم</th>
-            <th scope="col" class="num">المبلغ</th>
-            <th scope="col" class="num">التاريخ</th>
+            <th scope="col">التاريخ</th>
           </tr>
         </thead>
         <tbody id="ledgerBody">
-          <tr><td colspan="4"><div class="empty"><strong>لسه مفيش تحويلات مسجّلة</strong>أول ما يوصل تحويل، بيتسجل هنا في نفس اليوم.</div></td></tr>
+          <tr><td colspan="3"><div class="empty"><strong>لسه مفيش تحويلات مسجّلة</strong>أول ما يوصل تحويل، بيتسجل هنا في نفس اليوم.</div></td></tr>
         </tbody>
       </table>
     </div>
@@ -355,12 +427,33 @@ footer .fnote strong{color:var(--cream)}
       <div class="pay-card">
         <span class="step-num">2</span>
         <span class="label">ابعت صورة التحويل</span>
-        <p class="pay-hint">اكتب المبلغ في الرسالة، وابعت صورة التحويل على نفس الرقم.</p>
-        <a class="whatsapp" id="waLink" href="https://wa.me/201109533423?text=%D8%AA%D8%AD%D9%88%D9%8A%D9%84%20%D9%83%D8%B1%D8%AA%D9%88%D9%86%D8%A9%D8%8C%20%D8%A7%D9%84%D9%85%D8%A8%D9%84%D8%BA%3A%20">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-1.7-.5-3.6-1.9-4.9-4-.5-.8-.9-1.7-.8-2.4 0-.7.4-1.2.8-1.5.2-.2.4-.2.6-.2h.4c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.4.5c-.1.2-.2.3 0 .5.4.7 1.6 2 2.7 2.4.2.1.4.1.5 0l.6-.7c.2-.2.3-.2.5-.1l1.6.8c.2.1.3.2.3.4 0 .1 0 .7-.1 1Z"/></svg>
-          <span>ابعت صورة التحويل على واتساب</span>
-        </a>
-        <p class="pay-after">هنتأكد التحويل ونبعتلك رقم كرتونتك.</p>
+        <p class="pay-hint">اكتب المبلغ في رسالة التحويل، وبعدها ارفع صورة التحويل هنا.</p>
+        <form class="upload-form" id="uploadForm" action="https://formsubmit.co/yousefeid12006@gmail.com" method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="_subject" value="تحويل كرتونة">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://yousefeid1.github.io/kartona/?sent=1">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="file-label" for="proofFile">صورة التحويل</label>
+          <label class="file-drop" for="proofFile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>
+            <span id="fileName">اختار صورة التحويل</span>
+          </label>
+          <input class="hp" id="proofFile" name="attachment" type="file" accept="image/*" required>
+          <div class="name-field">
+            <label for="donorName">اسمك (اختياري)</label>
+            <input id="donorName" name="name" type="text" maxlength="40" placeholder="الاسم اللي يظهر في الدفتر" autocomplete="name">
+            <label class="anon"><input type="checkbox" id="anonCheck"> فاعل خير</label>
+          </div>
+          <button class="submit-btn" type="submit">ابعت صورة التحويل</button>
+        </form>
+        <p class="privacy">الصورة بتوصلنا على إيميل خاص، ومش بتتنشر على الصفحة.</p>
+        <a class="wa-secondary" id="waLink" href="https://wa.me/201109533423?text=%D8%AA%D8%AD%D9%88%D9%8A%D9%84%20%D9%83%D8%B1%D8%AA%D9%88%D9%86%D8%A9%D8%8C%20%D8%A7%D9%84%D9%85%D8%A8%D9%84%D8%BA%3A%20" target="_blank" rel="noopener">أو ابعت الصورة على واتساب</a>
+        <div class="thanks" id="thanksBlock" hidden>
+          <p class="thanks-title" id="thanksTitle">وصلتنا صورتك، هنأكد التحويل ونبعتلك رقم كرتونتك</p>
+          <p class="thanks-sub" id="thanksSub" hidden></p>
+          <a class="share-wa" id="inviteBtn" href="https://wa.me/" target="_blank" rel="noopener">ادعي أصحابك</a>
+        </div>
       </div>
     </div>
   </section>
@@ -407,10 +500,17 @@ footer .fnote strong{color:var(--cream)}
 
 </main>
 
+<section class="about" id="about">
+  <div class="wrap">
+    <span class="eyebrow">عن المبادرة</span>
+    <p><strong>مبادرة فردية من يوسف محمد ويوسف عيد، باسم جروب Fantasy Bombers.</strong> مش جمعية خيرية مسجّلة، وكل تحويل بيتسجل في الدفتر.</p>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <p class="fnote">
-      <strong>مبادرة فردية</strong> من يوسف عيد، مش جمعية خيرية مسجّلة. كل تحويل بيتسجل في الدفتر، وكل جنيه بيطلع كرتونة.
+      <strong>مبادرة فردية</strong> من يوسف محمد ويوسف عيد، باسم جروب Fantasy Bombers. مش جمعية خيرية مسجّلة. كل تحويل بيتسجل في الدفتر، وكل جنيه بيطلع كرتونة.
     </p>
     <button class="share" type="button" id="shareBtn">شارك الصفحة</button>
   </div>
@@ -426,41 +526,25 @@ footer .fnote strong{color:var(--cream)}
   var fmtInt = function(n){ return new Intl.NumberFormat('en-US', {maximumFractionDigits:0}).format(n); };
   var fmtMoney = function(n){ return new Intl.NumberFormat('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}).format(n); };
 
-  function toast(msg){
-    var t = $('toast'); if(!t) return;
-    t.textContent = msg; t.classList.add('on');
-    clearTimeout(t._h);
-    t._h = setTimeout(function(){ t.classList.remove('on'); }, 2200);
-  }
-
-  function animateNumber(el, target){
-    if(!el) return;
-    if(reduce || !target){ el.textContent = fmtInt(target || 0); return; }
-    var dur = 1300, start = performance.now();
-    // شبكة أمان: لو الأنيميشن اتقطع لأي سبب، الرقم النهائي بيتكتب
-    setTimeout(function(){ el.textContent = fmtInt(target); }, dur + 400);
-    function tick(now){
-      var p = Math.min(1, (now - start) / dur);
-      var e = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmtInt(Math.round(target * e));
-      if(p < 1) requestAnimationFrame(tick); else el.textContent = fmtInt(target);
-    }
-    requestAnimationFrame(tick);
-  }
-
   function esc(s){
     return String(s).replace(/[&<>"']/g, function(c){
       return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
     });
   }
 
-  // يدعم المفاتيح العربية والإنجليزية
   function pick(obj){
     for(var i = 1; i < arguments.length; i++){
       var k = arguments[i];
       if(obj && obj[k] !== undefined && obj[k] !== null && obj[k] !== '') return obj[k];
     }
     return undefined;
+  }
+
+  function toast(msg){
+    var t = $('toast'); if(!t) return;
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(t._h);
+    t._h = setTimeout(function(){ t.classList.remove('on'); }, 2200);
   }
 
   var BOX_FALLBACK = 450, TARGET_FALLBACK = 100;
@@ -480,12 +564,7 @@ footer .fnote strong{color:var(--cream)}
     return list.map(function(it){
       var qty = Number(pick(it, 'الكمية', 'qty', 'quantity')) || 1;
       var price = Number(pick(it, 'السعر', 'price')) || 0;
-      return {
-        name: String(pick(it, 'الصنف', 'name') || ''),
-        qty: qty,
-        price: price,
-        line: Math.round(qty * price * 100) / 100
-      };
+      return { name: String(pick(it, 'الصنف', 'name') || ''), qty: qty, line: Math.round(qty * price * 100) / 100 };
     });
   }
 
@@ -493,7 +572,6 @@ footer .fnote strong{color:var(--cream)}
     var list = pick(data, 'التحويلات', 'donations') || [];
     return list.map(function(d){
       return {
-        box: Number(pick(d, 'كرتونة', 'box')) || null,
         name: String(pick(d, 'الاسم', 'name') || '').trim(),
         amount: Number(pick(d, 'المبلغ', 'amount')) || 0,
         date: String(pick(d, 'التاريخ', 'date') || '')
@@ -510,6 +588,155 @@ footer .fnote strong{color:var(--cream)}
     return digits;
   }
 
+  function boxesLabel(n){
+    if(n === 1) return 'كرتونة جديدة اتغطت';
+    if(n === 2) return 'كرتنتين جداد اتغطوا';
+    if(n >= 3 && n <= 10) return n + ' كراتين جداد اتغطوا';
+    return n + ' كرتونة جديدة اتغطت';
+  }
+
+  function animateNumber(el, from, to, dur){
+    if(!el) return;
+    if(reduce || from === to){ el.textContent = fmtInt(to); return; }
+    var start = performance.now();
+    function tick(now){
+      var p = Math.min(1, (now - start) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmtInt(Math.round(from + (to - from) * e));
+      if(p < 1) requestAnimationFrame(tick); else el.textContent = fmtInt(to);
+    }
+    requestAnimationFrame(tick);
+    setTimeout(function(){ el.textContent = fmtInt(to); }, dur + 400);
+  }
+
+  /* ---------- الآيات ---------- */
+  var AYAHS = [
+    { text: 'ٱلَّذِينَ يُنفِقُونَ أَمْوَٰلَهُم بِٱلَّيْلِ وَٱلنَّهَارِ سِرًّۭا وَعَلَانِيَةًۭ فَلَهُمْ أَجْرُهُمْ عِندَ رَبِّهِمْ وَلَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ',
+      ref: 'سورة البقرة، الآية 274' },
+    { text: 'وَيُطْعِمُونَ ٱلطَّعَامَ عَلَىٰ حُبِّهِۦ مِسْكِينًۭا وَيَتِيمًۭا وَأَسِيرًا ۞ إِنَّمَا نُطْعِمُكُمْ لِوَجْهِ ٱللَّهِ لَا نُرِيدُ مِنكُمْ جَزَآءًۭ وَلَا شُكُورًا',
+      ref: 'سورة الإنسان، الآيتان 8 و9' },
+    { text: 'إِن تُقْرِضُوا۟ ٱللَّهَ قَرْضًا حَسَنًۭا يُضَٰعِفْهُ لَكُمْ وَيَغْفِرْ لَكُمْ ۚ وَٱللَّهُ شَكُورٌ حَلِيمٌ',
+      ref: 'سورة التغابن، الآية 17' },
+    { text: 'لَن تَنَالُوا۟ ٱلْبِرَّ حَتَّىٰ تُنفِقُوا۟ مِمَّا تُحِبُّونَ ۚ وَمَا تُنفِقُوا۟ مِن شَىْءٍۢ فَإِنَّ ٱللَّهَ بِهِۦ عَلِيمٌۭ',
+      ref: 'سورة آل عمران، الآية 92' }
+  ];
+
+  function startAyahs(){
+    var textEl = $('ayahText'), refEl = $('ayahRef');
+    if(!textEl || !refEl || AYAHS.length < 2) return;
+    var i = 0, busy = false;
+    setInterval(function(){
+      if(document.hidden || busy) return;
+      busy = true;
+      i = (i + 1) % AYAHS.length;
+      if(reduce){
+        textEl.textContent = AYAHS[i].text;
+        refEl.textContent = AYAHS[i].ref;
+        busy = false;
+        return;
+      }
+      textEl.style.opacity = '0';
+      refEl.style.opacity = '0';
+      setTimeout(function(){
+        textEl.textContent = AYAHS[i].text;
+        refEl.textContent = AYAHS[i].ref;
+        textEl.style.opacity = '1';
+        refEl.style.opacity = '1';
+        busy = false;
+      }, 500);
+    }, 11000);
+  }
+
+  /* ---------- الاسم والدعوة ---------- */
+  var waState = { num: '' };
+
+  function donorName(){
+    var input = $('donorName'), anon = $('anonCheck');
+    if(anon && anon.checked) return '';
+    return input ? String(input.value || '').trim() : '';
+  }
+
+  function waHrefFor(name){
+    var txt = 'تحويل كرتونة' + (name ? ' من ' + name : '') + '، المبلغ: ';
+    return 'https://wa.me/' + waState.num + '?text=' + encodeURIComponent(txt);
+  }
+
+  function inviteHref(name){
+    var msg = (name ? 'أنا ' + name + '، ' : 'أنا ') + 'ساهمت في كرتونة رمضان، ساهم معايا\n' + location.href;
+    return 'https://wa.me/?text=' + encodeURIComponent(msg);
+  }
+
+  function showThanks(name){
+    var box = $('thanksBlock');
+    if(!box) return;
+    var sub = $('thanksSub');
+    if(sub){
+      sub.textContent = name ? 'شكرًا يا ' + name + '، ربنا يكتبها في ميزانك.' : 'شكرًا، ربنا يكتبها في ميزانك.';
+      sub.hidden = false;
+    }
+    var invite = $('inviteBtn');
+    if(invite) invite.href = inviteHref(name);
+    box.hidden = false;
+    box.classList.add('on');
+  }
+
+  function wireForm(){
+    var file = $('proofFile'), fileName = $('fileName');
+    if(file && fileName){
+      file.addEventListener('change', function(){
+        fileName.textContent = (file.files && file.files[0]) ? 'تم اختيار: ' + file.files[0].name : 'اختار صورة التحويل';
+      });
+    }
+    var form = $('uploadForm');
+    if(form){
+      form.addEventListener('submit', function(){
+        var name = donorName();
+        try {
+          if(name) localStorage.setItem('kartona.name', name);
+          else localStorage.removeItem('kartona.name');
+        } catch(e){}
+      });
+    }
+    if(location.search.indexOf('sent=1') > -1){
+      var nm = '';
+      try { nm = localStorage.getItem('kartona.name') || ''; } catch(e){}
+      showThanks(nm);
+      var box = $('thanksBlock');
+      if(box) setTimeout(function(){
+        try { box.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'}); } catch(e){}
+      }, 500);
+      try { if(history.replaceState) history.replaceState(null, '', location.pathname); } catch(e){}
+    }
+  }
+
+  function wireNameField(){
+    var input = $('donorName'), anon = $('anonCheck'), wa = $('waLink');
+    var saved = '';
+    try { saved = localStorage.getItem('kartona.name') || ''; } catch(e){}
+    if(input && saved){ input.value = saved; }
+
+    if(anon && input){
+      anon.addEventListener('change', function(){
+        input.disabled = anon.checked;
+        if(anon.checked) input.value = '';
+        else input.focus();
+      });
+    }
+
+    if(wa){
+      wa.addEventListener('click', function(){
+        var name = donorName();
+        wa.href = waHrefFor(name);
+        try {
+          if(name) localStorage.setItem('kartona.name', name);
+          else localStorage.removeItem('kartona.name');
+        } catch(e){}
+        showThanks(name);
+      });
+    }
+  }
+
+  /* ---------- الرسم ---------- */
   function render(data){
     var s = settings(data);
     var list = items(data);
@@ -522,20 +749,47 @@ footer .fnote strong{color:var(--cream)}
     var pct = Math.max(0, Math.min(100, Math.round((total / goal) * 100)));
     var remain = Math.max(0, goal - total);
 
-    // نصوص فيها أرقام
     document.querySelectorAll('[data-fill="price"]').forEach(function(el){ el.textContent = fmtInt(s.price); });
     document.querySelectorAll('[data-fill="target"]').forEach(function(el){ el.textContent = fmtInt(s.target); });
     document.querySelectorAll('[data-fill="itemCount"]').forEach(function(el){ el.textContent = fmtInt(list.length); });
 
-    // العدادات
-    animateNumber($('moneyStat'), total);
-    animateNumber($('boxStat'), boxes);
+    // العداد: بيعد تصاعدي بس لو الرقم زاد عن آخر زيارة
+    var last = null;
+    try {
+      var raw = localStorage.getItem('kartona.lastTotal');
+      if(raw !== null && raw !== '' && !isNaN(Number(raw))) last = Number(raw);
+    } catch(e){}
+
     var fill = $('barFill'), bar = $('bar');
-    if(fill) fill.style.width = pct + '%';
-    if(bar) bar.setAttribute('aria-valuenow', String(pct));
     if($('pctText')) $('pctText').textContent = pct + '%';
     if($('remainText')) $('remainText').textContent = fmtInt(remain) + ' جنيه فاضلين للهدف';
     if($('ledgerCount')) $('ledgerCount').textContent = String(ledger.length);
+
+    var newBar = $('newBoxBar');
+    var prevBoxes = last === null ? boxes : Math.floor(last / s.price);
+
+    if(last !== null && total > last){
+      animateNumber($('moneyStat'), last, total, 1500);
+      animateNumber($('boxStat'), prevBoxes, boxes, 1500);
+      if(boxes > prevBoxes && newBar){
+        $('newBoxText').textContent = boxesLabel(boxes - prevBoxes);
+        newBar.hidden = false;
+        setTimeout(function(){ newBar.classList.add('on'); }, 60);
+        setTimeout(function(){
+          newBar.classList.remove('on');
+          setTimeout(function(){ newBar.hidden = true; }, 400);
+        }, 12000);
+      }
+    } else {
+      animateNumber($('moneyStat'), total, total, 0);
+      animateNumber($('boxStat'), boxes, boxes, 0);
+      if(newBar) newBar.hidden = true;
+    }
+
+    if(fill){ requestAnimationFrame(function(){ fill.style.width = pct + '%'; }); }
+    if(bar) bar.setAttribute('aria-valuenow', String(pct));
+
+    try { localStorage.setItem('kartona.lastTotal', String(total)); } catch(e){}
 
     // جدول الكرتونة
     var boxBody = $('boxBody');
@@ -549,31 +803,32 @@ footer .fnote strong{color:var(--cream)}
     if($('cartonCost')) $('cartonCost').textContent = fmtMoney(Math.max(0, Math.round((s.price - goods) * 100) / 100));
     if($('boxTotal')) $('boxTotal').textContent = fmtMoney(s.price);
 
-    // الدفتر
+    // الدفتر: رقم تسلسلي واسم وتاريخ، من غير مبالغ
     var body = $('ledgerBody');
     if(body){
       if(ledger.length){
-        body.innerHTML = ledger.slice().sort(function(a, b){ return (b.box || 0) - (a.box || 0); }).map(function(d){
-          return '<tr><td><span class="box-tag">#' + (d.box || '-') + '</span></td>' +
-                 '<td>' + esc(d.name || 'فاعل خير') + '</td>' +
-                 '<td class="num price">' + fmtInt(d.amount) + '</td>' +
-                 '<td class="num qty">' + esc(d.date) + '</td></tr>';
+        var rows = ledger.map(function(d, i){
+          return { serial: i + 1, name: d.name, date: d.date };
+        }).reverse();
+        body.innerHTML = rows.map(function(r){
+          return '<tr><td><span class="box-tag">#' + r.serial + '</span></td>' +
+                 '<td>' + esc(r.name || 'فاعل خير') + '</td>' +
+                 '<td class="qty">' + esc(r.date) + '</td></tr>';
         }).join('');
       } else {
-        body.innerHTML = '<tr><td colspan="4"><div class="empty"><strong>لسه مفيش تحويلات مسجّلة</strong>أول ما يوصل تحويل، بيتسجل هنا في نفس اليوم.</div></td></tr>';
+        body.innerHTML = '<tr><td colspan="3"><div class="empty"><strong>لسه مفيش تحويلات مسجّلة</strong>أول ما يوصل تحويل، بيتسجل هنا في نفس اليوم.</div></td></tr>';
       }
     }
 
-    // رقم التحويل
+    // التحويل والواتساب
     if($('transferValue')) $('transferValue').textContent = s.transfer || 'لسه مفيش رقم';
     if($('copyBtn')) $('copyBtn').dataset.value = s.transfer;
 
-    // واتساب
-    var num = waNumber(s.whatsapp || s.transfer);
+    waState.num = waNumber(s.whatsapp || s.transfer);
     var wa = $('waLink');
     if(wa){
-      if(num){
-        wa.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('تحويل كرتونة، المبلغ: ');
+      if(waState.num){
+        wa.href = waHrefFor(donorName());
       } else {
         wa.setAttribute('hidden', '');
       }
@@ -621,7 +876,10 @@ footer .fnote strong{color:var(--cream)}
     });
   }
 
-  // تحميل البيانات
+  wireNameField();
+  wireForm();
+  startAyahs();
+
   fetch('data.json?t=' + Date.now(), {cache:'no-store'})
     .then(function(r){ if(!r.ok) throw r.status; return r.json(); })
     .then(render)
