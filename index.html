@@ -916,8 +916,12 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
     cardRound(ctx, 48, 48, W - 96, H - 96, 18);
     ctx.stroke();
 
+    var hasName = !!name;
+    var priceTop = hasName ? 888 : 666;
+    var shift = hasName ? 0 : Math.round(675 - (110 + (priceTop + 352)) / 2);
+
     ctx.save();
-    ctx.translate(503, 110);
+    ctx.translate(503, 110 + shift);
     ctx.scale(74 / 48, 74 / 48);
     ctx.strokeStyle = '#C9A44C';
     ctx.lineWidth = 1.8;
@@ -927,7 +931,7 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
     ctx.fillStyle = '#8A6D2B';
     ctx.font = '700 30px Tajawal, sans-serif';
     try { ctx.letterSpacing = '3px'; } catch(e){}
-    ctx.fillText('رمضان ٢٠٢٧', mid, 220);
+    ctx.fillText('رمضان ٢٠٢٧', mid, 220 + shift);
     try { ctx.letterSpacing = '0px'; } catch(e){}
 
     var full = 'ساهم في كرتونة', gold = 'كرتونة';
@@ -936,12 +940,12 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
     var left = mid - wFull / 2;
     ctx.textAlign = 'left';
     ctx.fillStyle = '#0F3D2E';
-    ctx.fillText(full, left, 316);
+    ctx.fillText(full, left, 316 + shift);
     ctx.fillStyle = '#B8912F';
-    ctx.fillText(gold, left, 316);
+    ctx.fillText(gold, left, 316 + shift);
 
     ctx.fillStyle = '#C9A44C';
-    cardRound(ctx, mid - 60, 413, 120, 3, 2);
+    cardRound(ctx, mid - 60, 413 + shift, 120, 3, 2);
     ctx.fill();
 
     var subY;
@@ -972,9 +976,9 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
       ctx.fillStyle = '#FBF6EA';
       ctx.font = '800 ' + size + 'px Tajawal, sans-serif';
       ctx.fillText(name, mid, cardY + padY + leadH + 2 + nameLine / 2);
-      subY = cardY + cardH + 34;
+      subY = cardY + cardH + 34 + shift;
     } else {
-      subY = 454;
+      subY = 454 + shift;
     }
 
     ctx.textAlign = 'center';
@@ -983,39 +987,40 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
     ctx.fillText('ساهمت في كرتونة رمضان،', mid, subY + 31);
     ctx.fillText('ساهم معايا', mid, subY + 94);
 
+    var yPrice = priceTop + shift;
     ctx.fillStyle = '#0F3D2E';
     ctx.font = '800 120px Tajawal, sans-serif';
     ctx.textAlign = 'right';
-    ctx.fillText('450', 721, 942);
+    ctx.fillText('450', 721, yPrice + 54);
     ctx.fillStyle = '#B8912F';
     ctx.font = '700 40px Tajawal, sans-serif';
-    ctx.fillText('جنيه', 496, 915);
-    ctx.fillText('للكرتونة', 496, 969);
+    ctx.fillText('جنيه', 496, yPrice + 27);
+    ctx.fillText('للكرتونة', 496, yPrice + 81);
 
     ctx.textAlign = 'center';
     ctx.fillStyle = '#5A6F65';
     ctx.font = '500 30px Tajawal, sans-serif';
-    ctx.fillText('بتغطي أسرة من ٤ لـ ٥ أفراد معظم الشهر', mid, 1039);
+    ctx.fillText('بتغطي أسرة من ٤ لـ ٥ أفراد معظم الشهر', mid, yPrice + 151);
 
     ctx.fillStyle = 'rgba(15,61,46,.18)';
-    ctx.fillRect(96, 1107, W - 192, 1);
+    ctx.fillRect(96, yPrice + 219, W - 192, 1);
 
     ctx.fillStyle = 'rgba(255,255,255,.55)';
-    cardRound(ctx, 231, 1134, 618, 82, 16);
+    cardRound(ctx, 231, yPrice + 246, 618, 82, 16);
     ctx.fill();
     ctx.strokeStyle = 'rgba(15,61,46,.22)';
     ctx.lineWidth = 2;
-    cardRound(ctx, 231, 1134, 618, 82, 16);
+    cardRound(ctx, 231, yPrice + 246, 618, 82, 16);
     ctx.stroke();
     ctx.fillStyle = '#0F3D2E';
     ctx.font = '800 42px Tajawal, sans-serif';
     try { ctx.letterSpacing = '0.3px'; } catch(e){}
-    ctx.fillText('yousefeid1.github.io/kartona', mid, 1175);
+    ctx.fillText('yousefeid1.github.io/kartona', mid, yPrice + 287);
     try { ctx.letterSpacing = '0px'; } catch(e){}
 
     ctx.fillStyle = '#7B8C84';
     ctx.font = '400 23px Tajawal, sans-serif';
-    ctx.fillText('مبادرة فردية من يوسف محمد ويوسف عيد · Fantasy Bombers', mid, 1240);
+    ctx.fillText('مبادرة فردية من يوسف محمد ويوسف عيد · Fantasy Bombers', mid, yPrice + 352);
     return canvas;
   }
 
@@ -1091,33 +1096,6 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
   if(cardBtn) cardBtn.addEventListener('click', inviteCard);
   var inviteBtn = $('inviteBtn');
   if(inviteBtn) inviteBtn.addEventListener('click', function(ev){ ev.preventDefault(); inviteCard(); });
-
-  if(location.hash.indexOf('#cardshare') === 0){
-    var shareName = decodeURIComponent(location.hash.replace('#cardshare', '').replace(/^:/, ''));
-    cardBlob(shareName).then(function(b){
-      var f = null;
-      try { f = new File([b], 'kartona-invite.png', {type: 'image/png'}); } catch(e){}
-      var cap = cardCaption(shareName);
-      var can = !!(f && navigator.canShare && navigator.canShare({files: [f]}));
-      document.title = 'SHARE|bytes=' + b.size + '|file=' + (f ? f.size : 0) + '|canShare=' + can + '|caption=' + encodeURIComponent(cap);
-    }).catch(function(e){ document.title = 'SHAREERR|' + e; });
-  }
-
-  if(location.hash.indexOf('#cardtest') === 0){
-    var testName = decodeURIComponent(location.hash.replace('#cardtest', '').replace(/^:/, ''));
-    cardBlob(testName).then(function(b){
-      var img = new Image();
-      img.onload = function(){
-        document.body.innerHTML = '';
-        document.body.style.margin = '0';
-        img.style.display = 'block';
-        img.style.width = '1080px';
-        document.body.appendChild(img);
-        document.title = 'CARDOK';
-      };
-      img.src = URL.createObjectURL(b);
-    });
-  }
 
   wireNameField();
   wireForm();
