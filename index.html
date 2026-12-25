@@ -427,8 +427,8 @@ footer .fnote strong{color:var(--cream)}
       <div class="pay-card">
         <span class="step-num">2</span>
         <span class="label">ابعت صورة التحويل</span>
-        <p class="pay-hint">اكتب المبلغ في رسالة التحويل، وبعدها ارفع صورة التحويل هنا.</p>
-        <form class="upload-form" id="uploadForm" action="https://formsubmit.co/yousefeid12006@gmail.com" method="POST" enctype="multipart/form-data">
+        <p class="pay-hint">ارفع صورة التحويل، واكتب اسمك لو حابب يظهر في الدفتر.</p>
+        <form class="upload-form" id="uploadForm" action="https://formsubmit.co/2c8a3be441a24b06da71c015ffd45815" method="POST" enctype="multipart/form-data">
           <input type="hidden" name="_subject" value="تحويل كرتونة">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
@@ -448,6 +448,7 @@ footer .fnote strong{color:var(--cream)}
           <button class="submit-btn" type="submit">ابعت صورة التحويل</button>
         </form>
         <p class="privacy">الصورة بتوصلنا على إيميل خاص، ومش بتتنشر على الصفحة.</p>
+        <p class="pay-hint">لو بتبعت على واتساب: اكتب المبلغ في الرسالة، وابعت صورة التحويل على نفس الرقم.</p>
         <a class="wa-secondary" id="waLink" href="https://wa.me/201109533423?text=%D8%AA%D8%AD%D9%88%D9%8A%D9%84%20%D9%83%D8%B1%D8%AA%D9%88%D9%86%D8%A9%D8%8C%20%D8%A7%D9%84%D9%85%D8%A8%D9%84%D8%BA%3A%20" target="_blank" rel="noopener">أو ابعت الصورة على واتساب</a>
         <div class="thanks" id="thanksBlock" hidden>
           <p class="thanks-title" id="thanksTitle">وصلتنا صورتك، هنأكد التحويل ونبعتلك رقم كرتونتك</p>
@@ -743,7 +744,8 @@ footer .fnote strong{color:var(--cream)}
     var ledger = donations(data);
 
     var goods = Math.round(list.reduce(function(sum, it){ return sum + it.line; }, 0) * 100) / 100;
-    var total = ledger.reduce(function(sum, d){ return sum + d.amount; }, 0);
+    var paid = Number(pick(data, 'الإجمالي_المدفوع', 'total_paid'));
+    var total = isNaN(paid) ? ledger.reduce(function(sum, d){ return sum + d.amount; }, 0) : paid;
     var boxes = Math.floor(total / s.price);
     var goal = s.target * s.price;
     var pct = Math.max(0, Math.min(100, Math.round((total / goal) * 100)));
