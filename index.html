@@ -135,7 +135,10 @@ tfoot tr.total td{background:var(--green-800);color:var(--cream);font-size:17px}
 .box-tag{display:inline-block;min-width:44px;text-align:center;background:rgba(201,164,76,.16);color:#8A6B18;border-radius:8px;padding:2px 8px;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
 
 /* pay */
-.pay-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-top:26px;max-width:640px}
+.pay-flow{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px;max-width:900px}
+@media(max-width:760px){.pay-flow{grid-template-columns:1fr}}
+.pay-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.pay-card .step-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--green-800);color:var(--gold-soft);font-weight:800;font-size:14px;margin-bottom:12px}
 .pay-card .label{font-size:14px;font-weight:700;color:var(--muted)}
 .pay-card .value{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:14px 16px;border:1px dashed rgba(15,61,46,.28);border-radius:12px;background:#FCFAF3;font-weight:800;color:var(--green-800);font-size:clamp(18px,5vw,24px);word-break:break-word;font-variant-numeric:tabular-nums}
 .copy{flex:none;border:1px solid var(--green-800);background:var(--green-800);color:var(--cream);border-radius:9px;padding:9px 18px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
@@ -144,8 +147,9 @@ tfoot tr.total td{background:var(--green-800);color:var(--cream);font-size:17px}
 .pay-hint{font-size:13.5px;color:var(--muted);margin-top:10px}
 .pay-note{margin-top:22px;background:rgba(201,164,76,.12);border:1px solid rgba(201,164,76,.4);border-radius:14px;padding:16px 18px;font-size:15.5px;color:#4A3A12;max-width:640px}
 .pay-note strong{color:#2C2410}
-.whatsapp{display:inline-flex;align-items:center;gap:10px;margin-top:14px;background:#128C4A;color:#fff;text-decoration:none;border-radius:999px;padding:12px 20px;font-weight:700;font-size:15.5px}
+.whatsapp{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;background:#128C4A;color:#fff;text-decoration:none;border-radius:12px;padding:14px 20px;font-weight:700;font-size:15.5px;text-align:center}
 .whatsapp:hover{background:#0F7A40}
+.pay-after{font-size:13.5px;color:var(--muted);margin-top:10px}
 
 /* trust */
 .trust{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:26px}
@@ -334,28 +338,32 @@ footer .fnote strong{color:var(--cream)}
     <div class="sec-head">
       <span class="eyebrow">التحويل</span>
       <h2>تحوّل <span data-fill="price">450</span> جنيه وتسيب رقم كرتونتك</h2>
-      <p>تحويل على رقم التحويل تحت، وبعدها صورة التحويل على واتساب.</p>
+      <p>خطوتين: تحوّل على الرقم، وبعدها تبعت صورة التحويل على واتساب.</p>
     </div>
 
-    <div class="pay-card">
-      <span class="label">رقم التحويل</span>
-      <div class="value">
-        <span id="transferValue" dir="ltr">01109533423</span>
-        <button class="copy" type="button" id="copyBtn" data-value="01109533423">نسخ</button>
+    <div class="pay-flow">
+      <div class="pay-card">
+        <span class="step-num">1</span>
+        <span class="label">حوّل على رقم التحويل</span>
+        <div class="value">
+          <span id="transferValue" dir="ltr">01109533423</span>
+          <button class="copy" type="button" id="copyBtn" data-value="01109533423">نسخ</button>
+        </div>
+        <p class="pay-hint">ينفع على إنستاباي أو كرقم محفظة، حسب اللي متاح عندك.</p>
       </div>
-      <p class="pay-hint">ينفع على إنستاباي أو كرقم محفظة، حسب اللي متاح عندك.</p>
-    </div>
 
-    <div class="pay-note">
-      <strong>بعد التحويل:</strong> ابعت صورة التحويل على واتساب، وهنرد عليك برقم كرتونتك في نفس اليوم.
-      <br>
-      <a class="whatsapp" id="waLink" href="https://wa.me/201109533423?text=%D8%AD%D9%88%D9%91%D9%84%D8%AA%20%D9%81%D9%8A%20%D9%83%D8%B1%D8%AA%D9%88%D9%86%D8%A9%D8%8C%20%D9%88%D8%AF%D9%8A%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AD%D9%88%D9%8A%D9%84">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-1.7-.5-3.6-1.9-4.9-4-.5-.8-.9-1.7-.8-2.4 0-.7.4-1.2.8-1.5.2-.2.4-.2.6-.2h.4c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.4.5c-.1.2-.2.3 0 .5.4.7 1.6 2 2.7 2.4.2.1.4.1.5 0l.6-.7c.2-.2.3-.2.5-.1l1.6.8c.2.1.3.2.3.4 0 .1 0 .7-.1 1Z"/></svg>
-        <span>كلّمنا على واتساب</span>
-      </a>
+      <div class="pay-card">
+        <span class="step-num">2</span>
+        <span class="label">ابعت صورة التحويل</span>
+        <p class="pay-hint">اكتب المبلغ في الرسالة، وابعت صورة التحويل على نفس الرقم.</p>
+        <a class="whatsapp" id="waLink" href="https://wa.me/201109533423?text=%D8%AA%D8%AD%D9%88%D9%8A%D9%84%20%D9%83%D8%B1%D8%AA%D9%88%D9%86%D8%A9%D8%8C%20%D8%A7%D9%84%D9%85%D8%A8%D9%84%D8%BA%3A%20">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-1.7-.5-3.6-1.9-4.9-4-.5-.8-.9-1.7-.8-2.4 0-.7.4-1.2.8-1.5.2-.2.4-.2.6-.2h.4c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.4.5c-.1.2-.2.3 0 .5.4.7 1.6 2 2.7 2.4.2.1.4.1.5 0l.6-.7c.2-.2.3-.2.5-.1l1.6.8c.2.1.3.2.3.4 0 .1 0 .7-.1 1Z"/></svg>
+          <span>ابعت صورة التحويل على واتساب</span>
+        </a>
+        <p class="pay-after">هنتأكد التحويل ونبعتلك رقم كرتونتك.</p>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
 <section id="trust">
   <div class="wrap">
@@ -565,7 +573,7 @@ footer .fnote strong{color:var(--cream)}
     var wa = $('waLink');
     if(wa){
       if(num){
-        wa.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('حوّلت في كرتونة، ودي صورة التحويل');
+        wa.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('تحويل كرتونة، المبلغ: ');
       } else {
         wa.setAttribute('hidden', '');
       }
