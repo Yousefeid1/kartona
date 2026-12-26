@@ -675,7 +675,8 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
   }
 
   /* ---------- الرسم ---------- */
-  function render(data){
+  function render(data, opts){
+    var silent = !!(opts && opts.silent);
     var s = settings(data);
     var ledger = donations(data);
 
@@ -691,7 +692,9 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
 
     if($('ledgerCount')) $('ledgerCount').textContent = fmtInt(ledger.length);
 
-    if(last !== null && total > last){
+    if(silent){
+      if($('moneyStat')) $('moneyStat').textContent = fmtInt(total);
+    } else if(last !== null && total > last){
       animateNumber($('moneyStat'), last, total, 1500);
     } else {
       animateNumber($('moneyStat'), total, total, 0);
@@ -978,10 +981,41 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
   wireForm();
   startAyahs();
 
-  fetch('data.json?t=' + Date.now(), {cache:'no-store'})
-    .then(function(r){ if(!r.ok) throw r.status; return r.json(); })
-    .then(render)
-    .catch(function(){ /* الأرقام المكتوبة في الصفحة بتفضل زي ما هي */ });
+  /* ---------- تحديث تلقائي: الخام الأول، وبعدين Pages ---------- */
+  var POLL_MS = 10000;
+  var RAW_URL = 'https://raw.githubusercontent.com/Yousefeid1/kartona/main/data.json';
+  var lastSig = '';
+
+  function fetchJson(url){
+    return fetch(url, {cache:'no-store'}).then(function(r){
+      if(!r.ok) throw r.status;
+      return r.json();
+    });
+  }
+
+  function applyData(data, silent){
+    var sig = '';
+    try { sig = JSON.stringify(data); } catch(e){ sig = ''; }
+    if(!sig || sig === lastSig) return;   /* مفيش تغيير: ولا لمسة */
+    lastSig = sig;
+    render(data, silent ? {silent:true} : null);
+  }
+
+  function loadData(silent){
+    return fetchJson(RAW_URL + '?t=' + Date.now())
+      .catch(function(){
+        return fetchJson('data.json?t=' + Date.now());
+      })
+      .then(function(data){ applyData(data, silent); })
+      .catch(function(){ /* بيسكت: الأرقام القديمة بتفضل زي ما هي */ });
+  }
+
+  loadData(false);
+  setInterval(function(){ loadData(true); }, POLL_MS);
+  document.addEventListener('visibilitychange', function(){
+    if(!document.hidden) loadData(true);
+  });
+  window.addEventListener('focus', function(){ loadData(true); });
 })();
 </script>
 </body>
