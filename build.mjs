@@ -9,7 +9,7 @@ const ledger = data['التحويلات'] || data.donations || [];
 const transfer = String(s['رقم_التحويل'] ?? s.transfer ?? '').trim();
 const whatsapp = String(s['رقم_واتساب'] ?? s.whatsapp ?? '').trim();
 
-const fmtInt = (n) => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(n);
+const fmtInt = (n) => new Intl.NumberFormat('ar-EG', { maximumFractionDigits: 0 }).format(n);
 const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const don = ledger.map((d) => ({
@@ -43,7 +43,7 @@ const setById = (id, value) => {
 };
 
 setById('moneyStat', fmtInt(total));
-setById('ledgerCount', String(don.length));
+setById('ledgerCount', fmtInt(don.length));
 setById('transferValue', transfer || 'لسه مفيش رقم');
 
 html = html.replace(/(id="copyBtn"[^>]*data-value=")[^"]*(")/, `$1${esc(transfer)}$2`);
