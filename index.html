@@ -391,7 +391,7 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
           <input class="hp" id="proofFile" name="attachment" type="file" accept="image/*" required>
           <div class="name-field">
             <label for="donorName">اسمك (اختياري)</label>
-            <input id="donorName" name="name" type="text" maxlength="40" placeholder="الاسم اللي يظهر في الدفتر" autocomplete="name">
+            <input id="donorName" name="الاسم" type="text" maxlength="40" placeholder="الاسم اللي يظهر في الدفتر" autocomplete="name">
             <label class="anon"><input type="checkbox" id="anonCheck" name="anonymous" value="نعم"> فاعل خير</label>
           </div>
           <button class="submit-btn" type="submit">ابعت صورة التحويل</button>
@@ -623,6 +623,11 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
     if(form){
       form.addEventListener('submit', function(){
         var name = donorName();
+        var inp = $('donorName');
+        if(inp){
+          inp.disabled = false;
+          if(!name) inp.value = 'فاعل خير';
+        }
         try {
           if(name) localStorage.setItem('kartona.name', name);
           else localStorage.removeItem('kartona.name');
