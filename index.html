@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ساهم في كرتونة | كرتونة رمضان</title>
-<meta name="description" content="كرتونة رمضان بتغطي أسرة من 4 لـ 5 أفراد معظم الشهر: 12 صنف بسعر 450 جنيه. مبادرة فردية من يوسف محمد ويوسف عيد باسم جروب Fantasy Bombers. عداد ودفتر مفتوحين.">
+<meta name="description" content="ساهم بأي مبلغ، وكل جنيه بيروح كرتونة رمضان. مبادرة فردية من يوسف محمد ويوسف عيد باسم جروب Fantasy Bombers. عداد ودفتر مفتوحين.">
 <meta name="theme-color" content="#0B2E22">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2E22'/%3E%3Cg fill='none' stroke='%23C9A44C' stroke-width='3'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ساهم في كرتونة">
 <meta property="og:title" content="ساهم في كرتونة">
-<meta property="og:description" content="كرتونة رمضان بـ 450 جنيه بتغطي أسرة من 4 لـ 5 أفراد معظم الشهر. مبادرة فردية من يوسف محمد ويوسف عيد، باسم جروب Fantasy Bombers. تابع العداد وساهم.">
+<meta property="og:description" content="ساهم بأي مبلغ، وكل جنيه بيروح كرتونة رمضان. مبادرة فردية من يوسف محمد ويوسف عيد، باسم جروب Fantasy Bombers. تابع العداد وساهم.">
 <meta property="og:image" content="https://yousefeid1.github.io/kartona/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -89,6 +89,9 @@ a{color:inherit}
 /* counters */
 .card-stats{background:linear-gradient(180deg,#FDFAF1,#F4EAD6);color:var(--ink);border-radius:22px;padding:26px 24px 22px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);border:1px solid rgba(201,164,76,.4)}
 .stat-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat-solo{text-align:center;padding:22px 18px 20px}
+.stat-solo .stat-label{display:block;margin-bottom:8px}
+.stat-solo .stat-num{font-size:clamp(44px,13vw,64px)}
 .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 12px}
 .stat-label{font-size:13.5px;font-weight:700;color:var(--muted)}
 .stat-num{display:block;font-size:clamp(28px,7vw,40px);font-weight:800;color:var(--green-800);line-height:1.15;font-variant-numeric:tabular-nums}
@@ -241,7 +244,6 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
       ساهم في كرتونة
     </a>
     <nav>
-      <a href="#box">الكرتونة</a>
       <a href="#how">بتشتغل إزاي</a>
       <a href="#ledger">الدفتر</a>
       <a href="#pay">التحويل</a>
@@ -267,77 +269,20 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
       <div>
         <span class="eyebrow">رمضان 2027</span>
         <h1>ساهم في <span class="gold">كرتونة</span></h1>
-        <p class="lede">كرتونة واحدة بـ <span data-fill="price">450</span> جنيه، بتغطي أسرة من 4 لـ 5 أفراد معظم الشهر. اللي بيدفع بياخد رقم كرتونته، والدفتر مفتوح للكل.</p>
+        <p class="lede">ساهم بأي مبلغ، وكل جنيه بيروح كرتونة.</p>
         <div class="hero-cta">
           <a class="btn btn-gold" href="#pay">ساهم دلوقتي</a>
-          <a class="btn btn-ghost" href="#box">شوف الكرتونة فيها إيه</a>
         </div>
       </div>
 
       <div class="card-stats">
-        <div class="stat-row">
-          <div class="stat">
-            <span class="stat-label">اتجمع</span>
-            <span><span class="stat-num" id="moneyStat">0</span><span class="stat-unit">جنيه</span></span>
-          </div>
-          <div class="stat">
-            <span class="stat-label">كرتونة اتغطت</span>
-            <span><span class="stat-num" id="boxStat">0</span><span class="stat-unit">من <span data-fill="target">100</span></span></span>
-          </div>
+        <div class="stat stat-solo">
+          <span class="stat-label">اتجمع</span>
+          <span><span class="stat-num" id="moneyStat">0</span><span class="stat-unit">جنيه</span></span>
         </div>
-        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="نسبة الوصول للهدف" id="bar">
-          <div class="bar-fill" id="barFill"></div>
-        </div>
-        <div class="bar-meta">
-          <span id="remainText">45,000 جنيه فاضلين للهدف</span>
-          <span id="pctText">0%</span>
-        </div>
-        <div class="newbox" id="newBoxBar" hidden><span class="dotp"></span><span id="newBoxText">كرتونة جديدة اتغطت</span></div>
         <p class="hint">العداد بيتحدّث من الدفتر تحت. مفيش رقم بيتكتب مرتين.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="box">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">الكرتونة</span>
-      <h2>الكرتونة فيها إيه بالظبط</h2>
-      <p><span data-fill="itemCount">12</span> صنف، بالكميات والأسعار. دي أسعار كارفور أونلاين، اتقريت يوم 25 ديسمبر 2026.</p>
-    </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">الصنف</th>
-            <th scope="col">الكمية</th>
-            <th scope="col" class="num">السعر</th>
-          </tr>
-        </thead>
-        <tbody id="boxBody">
-          <tr><td>أرز مصري 1 كجم</td><td class="qty">2</td><td class="num price">53.00</td></tr>
-          <tr><td>مكرونة 400 جم</td><td class="qty">2</td><td class="num price">47.00</td></tr>
-          <tr><td>زيت عباد شمس 700 مل</td><td class="qty">1</td><td class="num price">73.99</td></tr>
-          <tr><td>سكر 1 كجم</td><td class="qty">1</td><td class="num price">28.50</td></tr>
-          <tr><td>عدس أصفر 500 جم</td><td class="qty">1</td><td class="num price">28.99</td></tr>
-          <tr><td>فول مدمس 400 جم</td><td class="qty">1</td><td class="num price">22.50</td></tr>
-          <tr><td>صلصة 300 جم</td><td class="qty">1</td><td class="num price">19.99</td></tr>
-          <tr><td>شعيرية 400 جم</td><td class="qty">1</td><td class="num price">15.50</td></tr>
-          <tr><td>شاي 100 جم</td><td class="qty">1</td><td class="num price">29.99</td></tr>
-          <tr><td>تمر 300 جم</td><td class="qty">1</td><td class="num price">55.99</td></tr>
-          <tr><td>سمنة نباتية 350 جم</td><td class="qty">1</td><td class="num price">49.50</td></tr>
-          <tr><td>ملح 350 جم</td><td class="qty">1</td><td class="num price">2.99</td></tr>
-        </tbody>
-        <tfoot>
-          <tr><td colspan="2">إجمالي السلع</td><td class="num" id="goodsTotal">427.94</td></tr>
-          <tr><td colspan="2">الكرتونة والتغليف (تقديري)</td><td class="num" id="cartonCost">22.06</td></tr>
-          <tr class="total"><td colspan="2">إجمالي الكرتونة</td><td class="num" id="boxTotal">450.00</td></tr>
-        </tfoot>
-      </table>
-    </div>
-    <p class="tfoot-note">الأسعار دي أسعار الرف أونلاين، والفرع ممكن يفرق، والعروض اللي عليها خصم ممكن تخلص. لو أي سعر اتحرك، التغيير بيتكتب هنا وفي التقرير.</p>
   </div>
 </section>
 
@@ -352,12 +297,12 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
       <div class="step">
         <span class="n">1</span>
         <h3>تحوّل</h3>
-        <p><span data-fill="price">450</span> جنيه على رقم التحويل، وتبعت صورة التحويل على واتساب.</p>
+        <p>حوّل أي مبلغ على رقم التحويل، وتبعت صورة التحويل.</p>
       </div>
       <div class="step">
         <span class="n">2</span>
         <h3>تاخد رقم كرتونتك</h3>
-        <p>بنرد عليك في نفس اليوم برقم كرتونة، والاسم والمبلغ بيتسجلوا في الدفتر.</p>
+        <p>بنرد عليك في نفس اليوم، واسمك بيتسجل في الدفتر.</p>
       </div>
       <div class="step">
         <span class="n">3</span>
@@ -387,7 +332,7 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
       <div class="sec-head">
         <span class="eyebrow">الدفتر</span>
         <h2>كل جنيه داخل، مكتوب</h2>
-        <p>رقم تسلسلي، الاسم، والتاريخ. مفيش مبالغ ولا عدد كراتين لكل سطر، الإجمالي كله في العداد فوق. اللي مش عايز اسمه بيتكتب «فاعل خير».</p>
+        <p>رقم تسلسلي، الاسم، والتاريخ. مفيش مبالغ لكل سطر، الإجمالي كله في العداد فوق. اللي مش عايز اسمه بيتكتب «فاعل خير».</p>
       </div>
       <span class="pill"><span class="dot"></span><span id="ledgerCount">0</span> تحويل مسجّل</span>
     </div>
@@ -414,19 +359,18 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">التحويل</span>
-      <h2>تحوّل <span data-fill="price">450</span> جنيه وتسيب رقم كرتونتك</h2>
+      <h2>حوّل المبلغ على المحفظة وسيب رقم كرتونتك</h2>
       <p>خطوتين: تحوّل على الرقم، وبعدها تبعت صورة التحويل.</p>
     </div>
 
     <div class="pay-flow">
       <div class="pay-card">
         <span class="step-num">1</span>
-        <span class="label">حوّل على رقم التحويل</span>
+        <span class="label">تحويل على المحفظة</span>
         <div class="value">
           <span id="transferValue" dir="ltr">01109533423</span>
           <button class="copy" type="button" id="copyBtn" data-value="01109533423">نسخ</button>
         </div>
-        <p class="pay-hint">ينفع على إنستاباي أو كرقم محفظة، حسب اللي متاح عندك.</p>
       </div>
 
       <div class="pay-card">
@@ -556,25 +500,12 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
     t._h = setTimeout(function(){ t.classList.remove('on'); }, 2200);
   }
 
-  var BOX_FALLBACK = 450, TARGET_FALLBACK = 100;
-
   function settings(data){
     var s = pick(data, 'الإعدادات', 'settings') || {};
     return {
       transfer: String(pick(s, 'رقم_التحويل', 'transfer') || '').trim(),
-      whatsapp: String(pick(s, 'رقم_واتساب', 'whatsapp') || '').trim(),
-      price: Number(pick(s, 'سعر_الكرتونة', 'box_price')) || BOX_FALLBACK,
-      target: Number(pick(s, 'عدد_الكراتين_المستهدف', 'target_boxes')) || TARGET_FALLBACK
+      whatsapp: String(pick(s, 'رقم_واتساب', 'whatsapp') || '').trim()
     };
-  }
-
-  function items(data){
-    var list = pick(data, 'الكرتونة', 'items') || [];
-    return list.map(function(it){
-      var qty = Number(pick(it, 'الكمية', 'qty', 'quantity')) || 1;
-      var price = Number(pick(it, 'السعر', 'price')) || 0;
-      return { name: String(pick(it, 'الصنف', 'name') || ''), qty: qty, line: Math.round(qty * price * 100) / 100 };
-    });
   }
 
   function donations(data){
@@ -595,13 +526,6 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
     if(digits.length === 11 && digits.indexOf('01') === 0) digits = '20' + digits.slice(1);
     if(digits.length === 10 && digits.charAt(0) === '1') digits = '20' + digits;
     return digits;
-  }
-
-  function boxesLabel(n){
-    if(n === 1) return 'كرتونة جديدة اتغطت';
-    if(n === 2) return 'كرتنتين جداد اتغطوا';
-    if(n >= 3 && n <= 10) return n + ' كراتين جداد اتغطوا';
-    return n + ' كرتونة جديدة اتغطت';
   }
 
   function animateNumber(el, from, to, dur){
@@ -748,20 +672,10 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
   /* ---------- الرسم ---------- */
   function render(data){
     var s = settings(data);
-    var list = items(data);
     var ledger = donations(data);
 
-    var goods = Math.round(list.reduce(function(sum, it){ return sum + it.line; }, 0) * 100) / 100;
     var paid = Number(pick(data, 'الإجمالي_المدفوع', 'total_paid'));
     var total = isNaN(paid) ? ledger.reduce(function(sum, d){ return sum + d.amount; }, 0) : paid;
-    var boxes = Math.floor(total / s.price);
-    var goal = s.target * s.price;
-    var pct = Math.max(0, Math.min(100, Math.round((total / goal) * 100)));
-    var remain = Math.max(0, goal - total);
-
-    document.querySelectorAll('[data-fill="price"]').forEach(function(el){ el.textContent = fmtInt(s.price); });
-    document.querySelectorAll('[data-fill="target"]').forEach(function(el){ el.textContent = fmtInt(s.target); });
-    document.querySelectorAll('[data-fill="itemCount"]').forEach(function(el){ el.textContent = fmtInt(list.length); });
 
     // العداد: بيعد تصاعدي بس لو الرقم زاد عن آخر زيارة
     var last = null;
@@ -770,48 +684,15 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
       if(raw !== null && raw !== '' && !isNaN(Number(raw))) last = Number(raw);
     } catch(e){}
 
-    var fill = $('barFill'), bar = $('bar');
-    if($('pctText')) $('pctText').textContent = pct + '%';
-    if($('remainText')) $('remainText').textContent = fmtInt(remain) + ' جنيه فاضلين للهدف';
     if($('ledgerCount')) $('ledgerCount').textContent = String(ledger.length);
-
-    var newBar = $('newBoxBar');
-    var prevBoxes = last === null ? boxes : Math.floor(last / s.price);
 
     if(last !== null && total > last){
       animateNumber($('moneyStat'), last, total, 1500);
-      animateNumber($('boxStat'), prevBoxes, boxes, 1500);
-      if(boxes > prevBoxes && newBar){
-        $('newBoxText').textContent = boxesLabel(boxes - prevBoxes);
-        newBar.hidden = false;
-        setTimeout(function(){ newBar.classList.add('on'); }, 60);
-        setTimeout(function(){
-          newBar.classList.remove('on');
-          setTimeout(function(){ newBar.hidden = true; }, 400);
-        }, 12000);
-      }
     } else {
       animateNumber($('moneyStat'), total, total, 0);
-      animateNumber($('boxStat'), boxes, boxes, 0);
-      if(newBar) newBar.hidden = true;
     }
-
-    if(fill){ requestAnimationFrame(function(){ fill.style.width = pct + '%'; }); }
-    if(bar) bar.setAttribute('aria-valuenow', String(pct));
 
     try { localStorage.setItem('kartona.lastTotal', String(total)); } catch(e){}
-
-    // جدول الكرتونة
-    var boxBody = $('boxBody');
-    if(boxBody && list.length){
-      boxBody.innerHTML = list.map(function(it){
-        return '<tr><td>' + esc(it.name) + '</td><td class="qty">' + fmtInt(it.qty) + '</td>' +
-               '<td class="num price">' + fmtMoney(it.line) + '</td></tr>';
-      }).join('');
-    }
-    if($('goodsTotal')) $('goodsTotal').textContent = fmtMoney(goods);
-    if($('cartonCost')) $('cartonCost').textContent = fmtMoney(Math.max(0, Math.round((s.price - goods) * 100) / 100));
-    if($('boxTotal')) $('boxTotal').textContent = fmtMoney(s.price);
 
     // الدفتر: رقم تسلسلي واسم وتاريخ، من غير مبالغ
     var body = $('ledgerBody');
@@ -891,7 +772,7 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
     var sample = 'ساهم في كرتونة رمضان ٢٠٢٧';
     var list = ['400 23px Tajawal','500 28px Tajawal','500 30px Tajawal','500 38px Tajawal',
                 '700 30px Tajawal','700 40px Tajawal','800 42px Tajawal','800 64px Tajawal',
-                '800 98px Tajawal','800 120px Tajawal'];
+                '800 96px Tajawal','800 98px Tajawal','800 120px Tajawal'];
     var jobs = list.map(function(f){ return document.fonts.load(f, sample).catch(function(){}); });
     return Promise.all(jobs).then(function(){ return document.fonts.ready; });
   }
@@ -988,19 +869,10 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
     ctx.fillText('ساهم معايا', mid, subY + 94);
 
     var yPrice = priceTop + shift;
-    ctx.fillStyle = '#0F3D2E';
-    ctx.font = '800 120px Tajawal, sans-serif';
-    ctx.textAlign = 'right';
-    ctx.fillText('450', 721, yPrice + 54);
-    ctx.fillStyle = '#B8912F';
-    ctx.font = '700 40px Tajawal, sans-serif';
-    ctx.fillText('جنيه', 496, yPrice + 27);
-    ctx.fillText('للكرتونة', 496, yPrice + 81);
-
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#5A6F65';
-    ctx.font = '500 30px Tajawal, sans-serif';
-    ctx.fillText('بتغطي أسرة من ٤ لـ ٥ أفراد معظم الشهر', mid, yPrice + 151);
+    ctx.fillStyle = '#0F3D2E';
+    ctx.font = '800 96px Tajawal, sans-serif';
+    ctx.fillText('ساهم بأي مبلغ', mid, yPrice + 105);
 
     ctx.fillStyle = 'rgba(15,61,46,.18)';
     ctx.fillRect(96, yPrice + 219, W - 192, 1);
@@ -1081,7 +953,7 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
     shareBtn.addEventListener('click', function(){
       var data = {
         title: 'ساهم في كرتونة',
-        text: 'كرتونة رمضان بتغطي أسرة من 4 لـ 5 أفراد معظم الشهر.',
+        text: 'ساهم بأي مبلغ، وكل جنيه بيروح كرتونة.',
         url: location.href
       };
       if(navigator.share){
