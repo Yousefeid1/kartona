@@ -278,7 +278,7 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
       <div class="card-stats">
         <div class="stat stat-solo">
           <span class="stat-label">اتجمع</span>
-          <span><span class="stat-num" id="moneyStat">٠</span><span class="stat-unit">جنيه</span></span>
+          <span><span class="stat-num" id="moneyStat">٢٠</span><span class="stat-unit">جنيه</span></span>
         </div>
         <p class="hint">العداد بيتحدّث مع كل تحويل مؤكد.</p>
       </div>
@@ -334,7 +334,7 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
         <h2>كل جنيه داخل، مكتوب</h2>
         <p>رقم تسلسلي، الاسم، والتاريخ. مفيش مبالغ لكل سطر، الإجمالي كله في العداد فوق. اللي مش عايز اسمه بيتكتب «فاعل خير».</p>
       </div>
-      <span class="pill"><span class="dot"></span><span id="ledgerCount">٠</span> تحويل مسجّل</span>
+      <span class="pill"><span class="dot"></span><span id="ledgerCount">١</span> تحويل مسجّل</span>
     </div>
 
     <div class="table-wrap">
@@ -347,7 +347,7 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
           </tr>
         </thead>
         <tbody id="ledgerBody">
-          <tr><td colspan="3"><div class="empty"><strong>لسه مفيش تحويلات مسجّلة</strong>أول ما يوصل تحويل، بيتسجل هنا في نفس اليوم.</div></td></tr>
+          <tr><td><span class="box-tag">#1</span></td><td>فاعل خير</td><td class="qty">2026-12-26</td></tr>
         </tbody>
       </table>
     </div>
@@ -392,7 +392,7 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
           <div class="name-field">
             <label for="donorName">اسمك (اختياري)</label>
             <input id="donorName" name="name" type="text" maxlength="40" placeholder="الاسم اللي يظهر في الدفتر" autocomplete="name">
-            <label class="anon"><input type="checkbox" id="anonCheck"> فاعل خير</label>
+            <label class="anon"><input type="checkbox" id="anonCheck" name="anonymous" value="نعم"> فاعل خير</label>
           </div>
           <button class="submit-btn" type="submit">ابعت صورة التحويل</button>
         </form>
