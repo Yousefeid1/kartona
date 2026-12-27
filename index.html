@@ -1001,13 +1001,23 @@ button.share-wa{border:0;font-family:inherit;cursor:pointer}
     render(data, silent ? {silent:true} : null);
   }
 
+  function fresher(a, b){
+    if(!a) return b;
+    if(!b) return a;
+    var la = (a['التحويلات'] || []).length, lb = (b['التحويلات'] || []).length;
+    if(la !== lb) return la > lb ? a : b;
+    var ta = Number(a['الإجمالي_المدفوع']) || 0, tb = Number(b['الإجمالي_المدفوع']) || 0;
+    return tb > ta ? b : a;
+  }
+
   function loadData(silent){
-    return fetchJson(RAW_URL + '?t=' + Date.now())
-      .catch(function(){
-        return fetchJson('data.json?t=' + Date.now());
-      })
-      .then(function(data){ applyData(data, silent); })
-      .catch(function(){ /* بيسكت: الأرقام القديمة بتفضل زي ما هي */ });
+    var t = Date.now();
+    var pRaw = fetchJson(RAW_URL + '?t=' + t).catch(function(){ return null; });
+    var pPages = fetchJson('data.json?t=' + t).catch(function(){ return null; });
+    return Promise.all([pRaw, pPages]).then(function(res){
+      var best = fresher(res[0], res[1]);
+      if(best) applyData(best, silent);
+    }).catch(function(){ /* بيسكت: الأرقام القديمة بتفضل زي ما هي */ });
   }
 
   loadData(false);
